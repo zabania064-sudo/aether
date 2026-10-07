@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER — Tomorrow, Engineered | Futuristic Technology Studio</title>
+<meta name="description" content="AETHER is a futuristic technology studio crafting spatial interfaces, neural systems and holographic experiences. Tomorrow, engineered.">
+<meta property="og:title" content="AETHER — Tomorrow, Engineered">
+<meta property="og:description" content="A futuristic technology studio. Spatial interfaces, neural systems, holographic UI.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%235eead4' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d;
+  --bg2:#0a0f1b;
+  --surface:#0c1322;
+  --surface2:#101828;
+  --teal:#5eead4;
+  --teal-dim:rgba(94,234,212,.14);
+  --violet:#a78bfa;
+  --violet-dim:rgba(167,139,250,.12);
+  --text:#eef2f7;
+  --muted:#93a0b4;
+  --line:rgba(148,163,184,.14);
+  --radius:18px;
+  --font-d:'Space Grotesk',system-ui,sans-serif;
+  --font-b:'Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-b);
+  font-size:16px;line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--teal);color:#04110d}
+h1,h2,h3{font-family:var(--font-d);line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .mark{font-family:var(--font-d);font-weight:700;font-size:28px;letter-spacing:.35em;color:var(--text)}
+#loader .mark span{color:var(--teal)}
+#loader .bar{width:180px;height:2px;background:rgba(148,163,184,.15);border-radius:2px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--teal),var(--violet));border-radius:2px;animation:load 1.1s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+
+/* ---------- spark canvas + cursor ---------- */
+#sparks{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#cursor{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(94,234,212,.06) 0%,transparent 65%);
+  transform:translate(-50%,-50%);left:-500px;top:-500px}
+@media (hover:none){#cursor{display:none}}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(5,7,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-d);font-weight:700;font-size:20px;letter-spacing:.28em}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);font-weight:500;transition:color .25s;position:relative}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--teal);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:600;font-size:14px;
+  padding:14px 30px;border-radius:100px;border:1px solid transparent;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s;will-change:transform;white-space:nowrap}
+.btn-primary{background:linear-gradient(120deg,var(--teal),#34d3bd);color:#04110d}
+.btn-primary:hover{box-shadow:0 8px 32px rgba(94,234,212,.35)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(12,19,34,.4)}
+.btn-ghost:hover{border-color:var(--teal);box-shadow:0 8px 28px rgba(94,234,212,.15)}
+.btn-sm{padding:10px 22px;font-size:13px}
+#burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:6px;padding:8px}
+#burger span{display:block;width:26px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:0;background:rgba(5,7,13,.97);backdrop-filter:blur(10px);flex-direction:column;justify-content:center;gap:30px;transform:translateY(-100%);transition:transform .4s ease}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{font-size:20px}
+  #burger{display:flex}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1100px 600px at 70% 20%,rgba(167,139,250,.08),transparent 60%),
+             radial-gradient(900px 550px at 20% 80%,rgba(94,234,212,.07),transparent 60%),var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+#gl.on{opacity:1}
+.hero-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:140px 24px 80px;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);
+  border:1px solid rgba(94,234,212,.25);background:var(--teal-dim);padding:9px 18px;border-radius:100px;margin-bottom:28px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero h1{font-size:clamp(44px,7.5vw,96px);font-weight:700;max-width:14ch}
+.hero h1 .grad{background:linear-gradient(100deg,var(--teal) 10%,var(--violet) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:26px 0 40px;max-width:52ch;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:48px;margin-top:72px;flex-wrap:wrap}
+.hstat .n{font-family:var(--font-d);font-size:30px;font-weight:700;color:var(--text)}
+.hstat .n em{font-style:normal;color:var(--teal)}
+.hstat .l{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:12px;letter-spacing:.25em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:1px;height:44px;background:linear-gradient(var(--teal),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0;position:relative;z-index:2}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:mq 26s linear infinite;font-family:var(--font-d);font-size:15px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.marquee-track b{color:var(--teal);font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0;position:relative;z-index:2}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-tag{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--violet);margin-bottom:16px;display:block}
+.sec-head h2{font-size:clamp(32px,4.5vw,54px);margin-bottom:18px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* manifesto */
+.manifesto{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.manifesto p.big{font-family:var(--font-d);font-size:clamp(24px,3.6vw,42px);line-height:1.45;max-width:22ch}
+.manifesto p.big .hl{color:var(--teal)}
+.manifesto p.big .hl2{color:var(--violet)}
+
+/* capabilities */
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.cap{background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;transform-style:preserve-3d;will-change:transform}
+.cap:hover{border-color:rgba(94,234,212,.4)}
+.cap::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 200px at var(--mx,50%) var(--my,0%),rgba(94,234,212,.09),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cap:hover::before{opacity:1}
+.cap .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--teal-dim);border:1px solid rgba(94,234,212,.25);margin-bottom:24px}
+.cap .icon svg{width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cap:nth-child(2) .icon{background:var(--violet-dim);border-color:rgba(167,139,250,.25)}
+.cap:nth-child(2) .icon svg{stroke:var(--violet)}
+.cap h3{font-size:20px;margin-bottom:12px}
+.cap p{color:var(--muted);font-size:15px}
+.cap .num{position:absolute;top:24px;right:28px;font-family:var(--font-d);font-size:13px;color:var(--muted);opacity:.55;letter-spacing:.15em}
+
+/* showcase */
+.show-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.show{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.show:hover{transform:translateY(-8px);border-color:rgba(167,139,250,.4);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.show .art{height:210px;position:relative;overflow:hidden}
+.art-1{background:radial-gradient(420px 220px at 30% 20%,rgba(94,234,212,.35),transparent 65%),radial-gradient(360px 200px at 75% 80%,rgba(167,139,250,.4),transparent 60%),linear-gradient(140deg,#0a1626,#131b33)}
+.art-2{background:radial-gradient(300px 300px at 70% 30%,rgba(94,234,212,.25),transparent 60%),conic-gradient(from 200deg at 40% 60%,#0a1424,#14243d,#0a1424),#0a1424}
+.art-3{background:linear-gradient(160deg,#0b1220 30%,#141031 70%,#1d1440),radial-gradient(260px 160px at 50% 100%,rgba(167,139,250,.35),transparent 65%)}
+.show .art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(5,7,13,.75))}
+.show .art .orb{position:absolute;border-radius:50%;filter:blur(2px)}
+.show .body{padding:28px}
+.show .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.show h3{font-size:22px;margin:10px 0 8px}
+.show p{color:var(--muted);font-size:15px}
+.show .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;font-weight:600;color:var(--text)}
+.show .go svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:2;transition:transform .25s}
+.show:hover .go svg{transform:translateX(6px)}
+
+/* metrics */
+.metrics{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;text-align:center}
+.metric .v{font-family:var(--font-d);font-size:clamp(38px,4.5vw,56px);font-weight:700;background:linear-gradient(100deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .k{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:step}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;background:rgba(12,19,34,.5);position:relative;transition:border-color .3s}
+.step:hover{border-color:rgba(94,234,212,.35)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--font-d);font-size:14px;color:var(--teal);letter-spacing:.2em;display:block;margin-bottom:18px}
+.step h3{font-size:19px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 32px;position:relative}
+.quote::before{content:"\201C";font-family:var(--font-d);font-size:64px;color:var(--violet);opacity:.35;position:absolute;top:14px;left:26px;line-height:1}
+.quote p{font-size:16px;margin:18px 0 24px;color:#cdd6e4}
+.quote .who{display:flex;align-items:center;gap:14px}
+.avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:16px;color:#04110d}
+.a1{background:linear-gradient(135deg,var(--teal),#34d3bd)}
+.a2{background:linear-gradient(135deg,var(--violet),#8b5cf6)}
+.quote .who b{display:block;font-size:15px}
+.quote .who span{font-size:13px;color:var(--muted)}
+
+/* cta */
+.cta-box{background:linear-gradient(140deg,rgba(94,234,212,.1),rgba(167,139,250,.1)),var(--surface);border:1px solid rgba(94,234,212,.25);border-radius:28px;padding:clamp(48px,7vw,90px) clamp(28px,6vw,80px);text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;left:50%;top:-320px;transform:translateX(-50%);background:radial-gradient(circle,rgba(94,234,212,.14),transparent 65%);pointer-events:none}
+.cta-box h2{font-size:clamp(32px,5vw,58px);margin-bottom:18px;position:relative}
+.cta-box p{color:var(--muted);max-width:52ch;margin:0 auto 36px;position:relative}
+.cta-box .hero-cta{justify-content:center;position:relative}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:64px 0 36px;background:var(--bg);position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px}
+.foot-grid .logo{margin-bottom:16px;display:inline-block}
+.foot-grid p{color:var(--muted);font-size:14px;max-width:30ch}
+.foot-grid h3.fh{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--text);margin-bottom:18px;font-family:var(--font-b);font-weight:600}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:12px}
+.foot-grid ul a{color:var(--muted);font-size:14px;transition:color .25s}
+.foot-grid ul a:hover{color:var(--teal)}
+.foot-base{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* toast */
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);background:var(--surface2);border:1px solid rgba(94,234,212,.4);color:var(--text);padding:14px 26px;border-radius:100px;font-size:14px;z-index:9500;transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#toast.show{transform:translate(-50%,0)}
+
+@media (max-height:940px){.scroll-hint{display:none}}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="mark">AETHER<span>.</span></div>
+  <div class="bar"><i></i></div>
+</div>
+
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Main navigation">
+  <div class="nav-in">
+    <a href="#top" class="logo">AETHER<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary btn-sm magnetic">Start a project</a>
+    </div>
+    <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <span class="eyebrow reveal"><span class="dot"></span>Systems online — v4.2</span>
+    <h1 class="reveal d1">Tomorrow,<br><span class="grad">engineered.</span></h1>
+    <p class="lead reveal d2">AETHER is a futuristic technology studio. We design spatial interfaces, neural systems and holographic experiences for companies building what's next — and we ship them fast.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#contact" class="btn btn-primary magnetic">Build with us
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#work" class="btn btn-ghost magnetic">See the work</a>
+    </div>
+    <div class="hero-stats reveal d3">
+      <div class="hstat"><div class="n"><em>120+</em></div><div class="l">Systems shipped</div></div>
+      <div class="hstat"><div class="n"><em>14</em> ms</div><div class="l">Median interaction latency</div></div>
+      <div class="hstat"><div class="n"><em>98</em>%</div><div class="l">Client retention</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mqTrack">
+    <span>Spatial Interfaces <b>✦</b> Neural Systems <b>✦</b> Holographic UI <b>✦</b> Quantum-Ready Cloud <b>✦</b> Edge Compute <b>✦</b> Synthetic Worlds <b>✦</b>&nbsp;</span>
+  </div>
+</div>
+
+<section class="manifesto">
+  <div class="wrap">
+    <p class="big reveal">We believe the future isn't predicted — <span class="hl">it's prototyped.</span> Every interface we ship is a small bet that <span class="hl2">tomorrow can feel inevitable.</span></p>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Capabilities</span>
+      <h2>Everything a future needs to run on.</h2>
+      <p>Four disciplines, one team. Drag your cursor across the page — go on, everything here responds.</p>
+    </div>
+    <div class="cap-grid">
+      <article class="cap tilt reveal">
+        <span class="num">/ 01</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg></div>
+        <h3>Spatial Interfaces</h3>
+        <p>AR, VR and mixed-reality interfaces designed for hands, eyes and voice — not mice. We make the physical world clickable.</p>
+      </article>
+      <article class="cap tilt reveal d1">
+        <span class="num">/ 02</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/></svg></div>
+        <h3>Neural Systems</h3>
+        <p>On-device intelligence that learns from behavior. Predictive UI, adaptive layouts and copilots woven into the product.</p>
+      </article>
+      <article class="cap tilt reveal d2">
+        <span class="num">/ 03</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+        <h3>Holographic UI</h3>
+        <p>Light-field displays and volumetric projections. Interfaces that float, morph and respond to presence in real space.</p>
+      </article>
+      <article class="cap tilt reveal d3">
+        <span class="num">/ 04</span>
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h3>Quantum-Ready Cloud</h3>
+        <p>Edge compute and post-quantum cryptography baked in from day one. Your stack, hardened for the next decade.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Selected work</span>
+      <h2>Proof, not promises.</h2>
+      <p>A few systems we've taken from whiteboard to production.</p>
+    </div>
+    <div class="show-grid">
+      <article class="show reveal">
+        <div class="art art-1" role="img" aria-label="Abstract visualization of the Halo OS interface">
+          <span class="orb" style="width:90px;height:90px;left:18%;top:24%;background:radial-gradient(circle,rgba(94,234,212,.8),transparent 70%)"></span>
+          <span class="orb" style="width:54px;height:54px;left:64%;top:52%;background:radial-gradient(circle,rgba(167,139,250,.8),transparent 70%)"></span>
+        </div>
+        <div class="body">
+          <span class="kicker">Spatial OS</span>
+          <h3>Halo — orbital interface</h3>
+          <p>A zero-gravity control surface for satellite operators. Gesture-first, latency under 20&nbsp;ms.</p>
+          <span class="go">View case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+      <article class="show reveal d1">
+        <div class="art art-2" role="img" aria-label="Abstract visualization of the Cortex neural dashboard">
+          <span class="orb" style="width:120px;height:120px;left:52%;top:12%;background:radial-gradient(circle,rgba(94,234,212,.55),transparent 70%)"></span>
+        </div>
+        <div class="body">
+          <span class="kicker">Neural Systems</span>
+          <h3>Cortex — adaptive dashboard</h3>
+          <p>An analytics surface that rearranges itself around what each operator actually looks at.</p>
+          <span class="go">View case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+      <article class="show reveal d2">
+        <div class="art art-3" role="img" aria-label="Abstract visualization of the Mirage holographic retail experience">
+          <span class="orb" style="width:70px;height:70px;left:30%;top:40%;background:radial-gradient(circle,rgba(167,139,250,.85),transparent 70%)"></span>
+          <span class="orb" style="width:44px;height:44px;left:68%;top:26%;background:radial-gradient(circle,rgba(94,234,212,.7),transparent 70%)"></span>
+        </div>
+        <div class="body">
+          <span class="kicker">Holographic UI</span>
+          <h3>Mirage — retail volumetric</h3>
+          <p>Try-before-you-buy as a walk-around hologram. Conversion up 3.1× in pilot stores.</p>
+          <span class="go">View case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="metrics">
+  <div class="wrap">
+    <div class="metric-grid">
+      <div class="metric reveal"><div class="v"><span data-count="120">0</span>+</div><div class="k">Systems shipped</div></div>
+      <div class="metric reveal d1"><div class="v"><span data-count="14">0</span>ms</div><div class="k">Median latency</div></div>
+      <div class="metric reveal d2"><div class="v"><span data-count="32">0</span></div><div class="k">Patents filed</div></div>
+      <div class="metric reveal d3"><div class="v"><span data-count="98">0</span>%</div><div class="k">Client retention</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Process</span>
+      <h2>From signal to system in four moves.</h2>
+      <p>A tight loop. No theater, no 90-slide decks — just momentum.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Probe</h3><p>We map the problem space in days, not months. User signals, technical constraints, the real job to be done.</p></div>
+      <div class="step reveal d1"><h3>Prototype</h3><p>A working slice in week one. You touch it, break it, and tell us what's wrong while it's cheap to fix.</p></div>
+      <div class="step reveal d2"><h3>Polish</h3><p>Motion, accessibility, performance budgets. The details that make a demo feel like a product.</p></div>
+      <div class="step reveal d3"><h3>Propel</h3><p>Ship, measure, iterate. We stay through launch and tune the system against real-world telemetry.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Signal from the field</span>
+      <h2>People who bet on tomorrow.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote><p>AETHER took our orbital dashboard from a Figma fantasy to flight-certified software in eleven weeks. The morphing 3D telemetry alone made our investors gasp.</p></blockquote>
+        <figcaption class="who"><span class="avatar a1" aria-hidden="true">MK</span><span><b>Mara Kessler</b><span>VP Product, Orbital Dynamics</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal d1">
+        <blockquote><p>Every agency promised "futuristic." AETHER is the first one that shipped something that actually felt like the future — and it converted 3× better.</p></blockquote>
+        <figcaption class="who"><span class="avatar a2" aria-hidden="true">DO</span><span><b>Devon Okafor</b><span>Founder, Mirage Retail</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <span class="sec-tag">Transmission open</span>
+      <h2>Let's build what's next.</h2>
+      <p>Tell us where you're headed. We'll bring the interface, the intelligence and the infrastructure to get there — and a prototype in your hands within two weeks.</p>
+      <div class="hero-cta">
+        <a href="mailto:hello@aether.studio" class="btn btn-primary magnetic" id="ctaBtn">Start a project
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#top" class="btn btn-ghost magnetic">Back to top</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">AETHER<span>.</span></a>
+        <p>A futuristic technology studio. Spatial interfaces, neural systems, holographic UI — tomorrow, engineered.</p>
+      </div>
+      <div>
+        <h3 class="fh">Studio</h3>
+        <ul><li><a href="#capabilities">Capabilities</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h3 class="fh">Capabilities</h3>
+        <ul><li><a href="#capabilities">Spatial Interfaces</a></li><li><a href="#capabilities">Neural Systems</a></li><li><a href="#capabilities">Holographic UI</a></li><li><a href="#capabilities">Quantum-Ready Cloud</a></li></ul>
+      </div>
+      <div>
+        <h3 class="fh">Connect</h3>
+        <ul><li><a href="mailto:hello@aether.studio">hello@aether.studio</a></li><li><a href="#top">X / Twitter</a></li><li><a href="#top">LinkedIn</a></li><li><a href="#top">Dribbble</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 AETHER Studio. A concept showcase.</span>
+      <span>Designed for the future · Built for the eye</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="importmap">
+{"imports":{"three":"./three.module.min.js"}}
+</script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* ---------- preloader ---------- */
+window.addEventListener('load', function(){
+  setTimeout(function(){ document.getElementById('loader').classList.add('done'); }, 450);
+});
+setTimeout(function(){ document.getElementById('loader').classList.add('done'); }, 3500); /* safety */
+
+/* ---------- nav ---------- */
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function(){
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+var burger = document.getElementById('burger'), navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', function(){
+  var open = navLinks.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){ navLinks.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+});
+
+/* ---------- spark particles ---------- */
+var sc = document.getElementById('sparks'), sx = sc.getContext('2d');
+var parts = [], MAXP = 320;
+function sizeCanvas(){
+  sc.width = Math.min(window.innerWidth, 1600);
+  sc.height = Math.min(window.innerHeight, 1200);
+  sc.style.width = window.innerWidth + 'px';
+  sc.style.height = window.innerHeight + 'px';
+}
+sizeCanvas(); window.addEventListener('resize', sizeCanvas);
+function sprite(){
+  var c = document.createElement('canvas'); c.width = c.height = 32;
+  var g = c.getContext('2d');
+  var grad = g.createRadialGradient(16,16,0,16,16,16);
+  grad.addColorStop(0, 'rgba(94,234,212,1)');
+  grad.addColorStop(0.35, 'rgba(94,234,212,0.5)');
+  grad.addColorStop(1, 'rgba(94,234,212,0)');
+  g.fillStyle = grad; g.fillRect(0,0,32,32);
+  return c;
+}
+function spriteV(){
+  var c = document.createElement('canvas'); c.width = c.height = 32;
+  var g = c.getContext('2d');
+  var grad = g.createRadialGradient(16,16,0,16,16,16);
+  grad.addColorStop(0, 'rgba(196,181,253,1)');
+  grad.addColorStop(0.35, 'rgba(167,139,250,0.5)');
+  grad.addColorStop(1, 'rgba(167,139,250,0)');
+  g.fillStyle = grad; g.fillRect(0,0,32,32);
+  return c;
+}
+function spriteW(){
+  var c = document.createElement('canvas'); c.width = c.height = 32;
+  var g = c.getContext('2d');
+  var grad = g.createRadialGradient(16,16,0,16,16,16);
+  grad.addColorStop(0, 'rgba(240,248,255,1)');
+  grad.addColorStop(0.4, 'rgba(240,248,255,0.45)');
+  grad.addColorStop(1, 'rgba(240,248,255,0)');
+  g.fillStyle = grad; g.fillRect(0,0,32,32);
+  return c;
+}
+var sprites = [ sprite(), spriteV(), spriteW() ];
+function emit(x, y, n, spread){
+  if (reduced) return;
+  var rx = x * (sc.width / window.innerWidth), ry = y * (sc.height / window.innerHeight);
+  for (var i=0;i<n;i++){
+    if (parts.length >= MAXP) parts.shift();
+    var a = Math.random()*Math.PI*2, sp = (0.4+Math.random()*1.8)*spread;
+    parts.push({
+      x:rx, y:ry,
+      vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 0.35,
+      life:1, decay:0.012+Math.random()*0.02,
+      size:3+Math.random()*7,
+      img:sprites[(Math.random()*sprites.length)|0]
+    });
+  }
+}
+var dragging = false, lastMove = 0;
+window.addEventListener('pointerdown', function(e){ dragging = true; emit(e.clientX, e.clientY, 10, 1.4); });
+window.addEventListener('pointerup', function(){ dragging = false; });
+window.addEventListener('pointercancel', function(){ dragging = false; });
+window.addEventListener('pointermove', function(e){
+  var now = performance.now();
+  if (dragging){ emit(e.clientX, e.clientY, 5, 1.6); }
+  else if (finePointer && now - lastMove > 90){ emit(e.clientX, e.clientY, 1, 0.7); lastMove = now; }
+}, {passive:true});
+window.addEventListener('touchmove', function(e){
+  var t = e.touches[0]; if (t) emit(t.clientX, t.clientY, 4, 1.5);
+}, {passive:true});
+(function sparkLoop(){
+  sx.clearRect(0,0,sc.width,sc.height);
+  if (!reduced && parts.length){
+    sx.globalCompositeOperation = 'lighter';
+    for (var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy *= 0.985; p.life -= p.decay;
+      if (p.life <= 0){ parts.splice(i,1); continue; }
+      sx.globalAlpha = Math.max(p.life, 0);
+      var s = p.size * (0.5 + p.life*0.7);
+      sx.drawImage(p.img, p.x - s/2, p.y - s/2, s, s);
+    }
+    sx.globalAlpha = 1;
+    sx.globalCompositeOperation = 'source-over';
+  }
+  requestAnimationFrame(sparkLoop);
+})();
+
+/* ---------- cursor glow ---------- */
+var cursor = document.getElementById('cursor');
+if (finePointer && !reduced){
+  var cx=-500, cy=-500, tx=-500, ty=-500;
+  window.addEventListener('pointermove', function(e){ tx=e.clientX; ty=e.clientY; }, {passive:true});
+  (function curLoop(){
+    cx += (tx-cx)*0.08; cy += (ty-cy)*0.08;
+    cursor.style.left = cx+'px'; cursor.style.top = cy+'px';
+    requestAnimationFrame(curLoop);
+  })();
+} else { cursor.style.display='none'; }
+
+/* ---------- magnetic buttons ---------- */
+if (finePointer && !reduced){
+  document.querySelectorAll('.magnetic').forEach(function(el){
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+      el.style.transform = 'translate('+(dx*0.22)+'px,'+(dy*0.28)+'px)';
+    });
+    el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+  });
+}
+
+/* ---------- tilt cards ---------- */
+if (finePointer && !reduced){
+  document.querySelectorAll('.tilt').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+      card.style.transform = 'perspective(900px) rotateX('+((0.5-py)*10)+'deg) rotateY('+((px-0.5)*12)+'deg) translateY(-4px)';
+      card.style.setProperty('--mx', (px*100)+'%');
+      card.style.setProperty('--my', (py*100)+'%');
+    });
+    card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+  });
+}
+
+/* ---------- reveal on scroll ---------- */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* ---------- counters ---------- */
+var cio = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    var el = e.target, target = +el.dataset.count, t0 = performance.now(), dur = 1600;
+    (function tick(t){
+      var k = Math.min((t-t0)/dur, 1), ease = 1-Math.pow(1-k,3);
+      el.textContent = Math.round(target*ease);
+      if (k<1) requestAnimationFrame(tick);
+    })(t0);
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+/* ---------- marquee duplication ---------- */
+var mq = document.getElementById('mqTrack');
+mq.innerHTML += mq.innerHTML;
+
+/* ---------- toast ---------- */
+var toast = document.getElementById('toast'), toastT;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+}
+document.getElementById('ctaBtn').addEventListener('click', function(){
+  showToast('Transmission received — we reply within 24 hours.');
+});
+})();
+</script>
+
+<script type="module">
+/* ---------- morphing 3D hero (lazy: loads after first paint) ---------- */
+function initGL(){
+(async () => {
+try {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('gl');
+  const hero = document.querySelector('.hero');
+  const THREE = await import('three');
+
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 7.2);
+
+  const isMobile = window.matchMedia('(max-width: 700px)').matches;
+  const detail = isMobile ? 10 : 14;
+  const geo = new THREE.IcosahedronGeometry(1.9, detail);
+
+  /* GPU morph: displace vertices in the shader (zero per-frame CPU cost).
+     flatShading gives a faceted-crystal look with correct lighting. */
+  const uTime = {value: 0.6};
+  function addMorph(mat){
+    mat.onBeforeCompile = (shader)=>{
+      shader.uniforms.uTime = uTime;
+      shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+         float mn = 1.0 + 0.24*sin(uTime*1.25 + position.x*2.2)*cos(uTime*0.9 + position.y*1.8)
+                  + 0.10*sin(uTime*2.1 + position.z*3.1 + position.x*1.4);
+         transformed *= mn;`
+      );
+    };
+    /* ensure recompile picks up the injection */
+    mat.customProgramCacheKey = ()=>'aether-morph';
+  }
+
+  const solidMat = new THREE.MeshStandardMaterial({color:0x0d1526, metalness:0.85, roughness:0.32, flatShading:true});
+  addMorph(solidMat);
+  const solid = new THREE.Mesh(geo, solidMat);
+  const wireMat = new THREE.MeshBasicMaterial({color:0x5eead4, wireframe:true, transparent:true, opacity:0.10});
+  addMorph(wireMat);
+  const wire = new THREE.Mesh(geo, wireMat);
+  wire.scale.setScalar(1.004);
+  const group = new THREE.Group();
+  group.add(solid); group.add(wire);
+  group.position.x = isMobile ? 0 : 2.1;
+  group.position.y = isMobile ? 1.1 : 0;
+  if (isMobile) group.scale.setScalar(0.72);
+  scene.add(group);
+
+  const dotGeo = new THREE.SphereGeometry(0.035, 12, 12);
+  const dotMat = new THREE.MeshBasicMaterial({color:0xa78bfa});
+  const dots = [];
+  for (let i=0;i<14;i++){
+    const d = new THREE.Mesh(dotGeo, dotMat);
+    d.userData = {r: 2.9+Math.random()*1.4, s: 0.25+Math.random()*0.5, p: Math.random()*Math.PI*2, tilt: (Math.random()-0.5)*0.9};
+    dots.push(d); group.add(d);
+  }
+
+  scene.add(new THREE.AmbientLight(0x334155, 1.4));
+  const l1 = new THREE.PointLight(0x5eead4, 60, 30); l1.position.set(-4, 3, 4); scene.add(l1);
+  const l2 = new THREE.PointLight(0xa78bfa, 70, 30); l2.position.set(4, -2, 3); scene.add(l2);
+
+  let mx=0, my=0, t=0;
+  let heroVisible = true;
+  window.addEventListener('pointermove', e=>{
+    mx = (e.clientX/window.innerWidth - 0.5);
+    my = (e.clientY/window.innerHeight - 0.5);
+  }, {passive:true});
+  new IntersectionObserver(es=>{ heroVisible = es[0].isIntersecting; }).observe(hero);
+
+  function resize(){
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  const pos = geo.attributes.position;
+  let frame = 0, firstFrame = true;
+
+  const clock = new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    if (!heroVisible || document.hidden) return;
+    frame++;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!reduced){
+      t += dt;
+      uTime.value = t; /* GPU does the morphing */
+      group.rotation.y += dt*0.22;
+      group.rotation.x += ((my*0.55) - group.rotation.x)*0.04;
+      group.rotation.z += ((mx*0.35) - group.rotation.z)*0.04;
+      dots.forEach(d=>{
+        const u=d.userData; u.p += dt*u.s;
+        d.position.set(Math.cos(u.p)*u.r, Math.sin(u.p)*Math.sin(u.tilt)*u.r, Math.sin(u.p)*Math.cos(u.tilt)*u.r);
+      });
+      l1.intensity = 55 + Math.sin(t*1.7)*12;
+    }
+    renderer.render(scene, camera);
+    if (firstFrame){ firstFrame = false; canvas.classList.add('on'); }
+  })();
+} catch(err){
+  const c = document.getElementById('gl');
+  if (c) c.style.display = 'none';
+}
+})();
+}
+/* idle-load the 3D so first paint stays fast */
+if ('requestIdleCallback' in window){
+  requestIdleCallback(function(){ setTimeout(initGL, 900); }, {timeout: 3500});
+} else {
+  window.addEventListener('load', function(){ setTimeout(initGL, 1200); });
+}
+</script>
+</body>
+</html>
